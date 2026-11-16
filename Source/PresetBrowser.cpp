@@ -1,4 +1,5 @@
 #include "PresetBrowser.h"
+#include "Theme.h"
 #include <iostream>
 
 PresetBrowser::PresetBrowser(const juce::File& root, const juce::KnownPluginList& pluginList)
@@ -19,8 +20,8 @@ PresetBrowser::PresetBrowser(const juce::File& root, const juce::KnownPluginList
     addAndMakeVisible(folderSelector);
 
     presetList.setModel(this);
-    presetList.setColour(juce::ListBox::backgroundColourId, juce::Colour(0xff2a2a2a));
-    presetList.setColour(juce::ListBox::outlineColourId, juce::Colour(0xff3a3a3a));
+    presetList.setColour(juce::ListBox::backgroundColourId, Theme::panel());
+    presetList.setColour(juce::ListBox::outlineColourId, Theme::line());
     presetList.setRowHeight(24);
     presetList.setMouseClickGrabsKeyboardFocus(true);
     presetList.setWantsKeyboardFocus(true);
@@ -29,36 +30,36 @@ PresetBrowser::PresetBrowser(const juce::File& root, const juce::KnownPluginList
     std::cerr << "[PresetBrowser] ListBox created and configured" << std::endl;
 
     initButton.addListener(this);
-    initButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff666666));
+    initButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(initButton);
 
     loadButton.addListener(this);
-    loadButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff44aa44));
+    loadButton.setColour(juce::TextButton::buttonColourId, Theme::green());
     addAndMakeVisible(loadButton);
 
     deleteButton.addListener(this);
-    deleteButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xffaa3333));
+    deleteButton.setColour(juce::TextButton::buttonColourId, Theme::red());
     addAndMakeVisible(deleteButton);
 
     saveButton.addListener(this);
-    saveButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff4466aa));
+    saveButton.setColour(juce::TextButton::buttonColourId, Theme::blue());
     addAndMakeVisible(saveButton);
 
     newFolderButton.addListener(this);
-    newFolderButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
+    newFolderButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(newFolderButton);
 
     openFolderButton.addListener(this);
-    openFolderButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
+    openFolderButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(openFolderButton);
 
-    presetNameEditor.setTextToShowWhenEmpty("Preset name...", juce::Colours::grey);
-    presetNameEditor.setColour(juce::TextEditor::backgroundColourId, juce::Colour(0xff2a2a2a));
-    presetNameEditor.setColour(juce::TextEditor::outlineColourId, juce::Colour(0xff3a3a3a));
-    presetNameEditor.setColour(juce::TextEditor::textColourId, juce::Colours::white);
-    presetNameEditor.setColour(juce::TextEditor::highlightColourId, juce::Colour(0xff4466aa));
-    presetNameEditor.setColour(juce::TextEditor::focusedOutlineColourId, juce::Colour(0xff5588cc));
-    presetNameEditor.setColour(juce::CaretComponent::caretColourId, juce::Colours::white);
+    presetNameEditor.setTextToShowWhenEmpty("Preset name...", Theme::dim());
+    presetNameEditor.setColour(juce::TextEditor::backgroundColourId, Theme::panel());
+    presetNameEditor.setColour(juce::TextEditor::outlineColourId, Theme::line());
+    presetNameEditor.setColour(juce::TextEditor::textColourId, Theme::text());
+    presetNameEditor.setColour(juce::TextEditor::highlightColourId, Theme::blue());
+    presetNameEditor.setColour(juce::TextEditor::focusedOutlineColourId, Theme::amber());
+    presetNameEditor.setColour(juce::CaretComponent::caretColourId, Theme::text());
     presetNameEditor.setMultiLine(false);
     presetNameEditor.setReturnKeyStartsNewLine(false);
     presetNameEditor.setSelectAllWhenFocused(true);
@@ -68,30 +69,30 @@ PresetBrowser::PresetBrowser(const juce::File& root, const juce::KnownPluginList
 
     // Notes section - display only, use button to edit via popup
     notesLabel.setText("Notes:", juce::dontSendNotification);
-    notesLabel.setColour(juce::Label::textColourId, juce::Colours::lightgrey);
+    notesLabel.setColour(juce::Label::textColourId, Theme::dim());
     addAndMakeVisible(notesLabel);
 
     editNotesButton.addListener(this);
-    editNotesButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
+    editNotesButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(editNotesButton);
 
-    notesEditor.setTextToShowWhenEmpty("Select a preset to add notes...", juce::Colours::grey);
-    notesEditor.setColour(juce::TextEditor::backgroundColourId, juce::Colour(0xff2a2a2a));
-    notesEditor.setColour(juce::TextEditor::outlineColourId, juce::Colour(0xff3a3a3a));
-    notesEditor.setColour(juce::TextEditor::textColourId, juce::Colours::white);
+    notesEditor.setTextToShowWhenEmpty("Select a preset to add notes...", Theme::dim());
+    notesEditor.setColour(juce::TextEditor::backgroundColourId, Theme::panel());
+    notesEditor.setColour(juce::TextEditor::outlineColourId, Theme::line());
+    notesEditor.setColour(juce::TextEditor::textColourId, Theme::text());
     notesEditor.setReadOnly(true);
     notesEditor.setMultiLine(true);
     addAndMakeVisible(notesEditor);
 
     // Plugins display section
     pluginsLabel.setText("Plugins:", juce::dontSendNotification);
-    pluginsLabel.setColour(juce::Label::textColourId, juce::Colours::lightgrey);
+    pluginsLabel.setColour(juce::Label::textColourId, Theme::dim());
     addAndMakeVisible(pluginsLabel);
 
-    pluginsDisplay.setTextToShowWhenEmpty("No preset selected", juce::Colours::grey);
-    pluginsDisplay.setColour(juce::TextEditor::backgroundColourId, juce::Colour(0xff2a2a2a));
-    pluginsDisplay.setColour(juce::TextEditor::outlineColourId, juce::Colour(0xff3a3a3a));
-    pluginsDisplay.setColour(juce::TextEditor::textColourId, juce::Colour(0xffcccccc));
+    pluginsDisplay.setTextToShowWhenEmpty("No preset selected", Theme::dim());
+    pluginsDisplay.setColour(juce::TextEditor::backgroundColourId, Theme::panel());
+    pluginsDisplay.setColour(juce::TextEditor::outlineColourId, Theme::line());
+    pluginsDisplay.setColour(juce::TextEditor::textColourId, Theme::text());
     pluginsDisplay.setReadOnly(true);
     pluginsDisplay.setMultiLine(true);
     pluginsDisplay.setFont(juce::Font(11.0f));
@@ -231,13 +232,13 @@ void PresetBrowser::cachePresetAvailability()
 
 void PresetBrowser::paint(juce::Graphics& g)
 {
-    g.fillAll(juce::Colour(0xff1e1e1e));
+    g.fillAll(Theme::bg());
 
     // Header
-    g.setColour(juce::Colour(0xff2a2a2a));
+    g.setColour(Theme::panel());
     g.fillRect(0, 0, getWidth(), 30);
 
-    g.setColour(juce::Colours::white);
+    g.setColour(Theme::text());
     g.setFont(14.0f);
     g.drawText("PRESETS", 10, 0, 100, 30, juce::Justification::centredLeft);
 }
@@ -300,7 +301,7 @@ void PresetBrowser::paintListBoxItem(int rowNumber, juce::Graphics& g, int width
         return;
 
     if (rowIsSelected)
-        g.fillAll(juce::Colour(0xff3a3a3a));
+        g.fillAll(Theme::panelHi());
 
     // Check if all plugins are available for this preset
     bool available = true;
@@ -309,7 +310,7 @@ void PresetBrowser::paintListBoxItem(int rowNumber, juce::Graphics& g, int width
 
     // Use orange/dimmed for unavailable presets, white for available
     if (available)
-        g.setColour(juce::Colours::white);
+        g.setColour(Theme::text());
     else
         g.setColour(juce::Colour(0xffaa6633));  // Orange-brown for missing plugins
 

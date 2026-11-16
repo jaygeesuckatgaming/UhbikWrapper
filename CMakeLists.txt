@@ -64,6 +64,7 @@ target_sources(UhbikWrapper PRIVATE
     Source/PluginProcessor.h
     Source/PluginEditor.cpp
     Source/PluginEditor.h
+    Source/Theme.h
     Source/EffectSlot.cpp
     Source/EffectSlot.h
     Source/PresetBrowser.cpp

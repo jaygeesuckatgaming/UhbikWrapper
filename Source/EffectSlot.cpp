@@ -1,33 +1,34 @@
 #include "EffectSlot.h"
+#include "Theme.h"
 
 EffectSlotComponent::EffectSlotComponent(int index, const juce::String& name, bool bypassed, bool canMoveUp, bool canMoveDown,
                                          float inputGainDb, float outputGainDb, float mixPercent)
     : slotIndex(index), pluginName(name), isBypassed(bypassed)
 {
     nameLabel.setText(pluginName, juce::dontSendNotification);
-    nameLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    nameLabel.setColour(juce::Label::textColourId, Theme::text());
     nameLabel.setFont(juce::Font(14.0f, juce::Font::bold));
     nameLabel.setJustificationType(juce::Justification::centredLeft);
     addAndMakeVisible(nameLabel);
 
     upButton.addListener(this);
-    upButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
-    upButton.setColour(juce::TextButton::textColourOnId, juce::Colours::white);
-    upButton.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+    upButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
+    upButton.setColour(juce::TextButton::textColourOnId, Theme::text());
+    upButton.setColour(juce::TextButton::textColourOffId, Theme::text());
     upButton.setEnabled(canMoveUp);
     addAndMakeVisible(upButton);
 
     downButton.addListener(this);
-    downButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
-    downButton.setColour(juce::TextButton::textColourOnId, juce::Colours::white);
-    downButton.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+    downButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
+    downButton.setColour(juce::TextButton::textColourOnId, Theme::text());
+    downButton.setColour(juce::TextButton::textColourOffId, Theme::text());
     downButton.setEnabled(canMoveDown);
     addAndMakeVisible(downButton);
 
     editButton.addListener(this);
-    editButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff4466aa));
-    editButton.setColour(juce::TextButton::textColourOnId, juce::Colours::white);
-    editButton.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+    editButton.setColour(juce::TextButton::buttonColourId, Theme::blue());
+    editButton.setColour(juce::TextButton::textColourOnId, Theme::text());
+    editButton.setColour(juce::TextButton::textColourOffId, Theme::text());
     addAndMakeVisible(editButton);
 
     bypassButton.addListener(this);
@@ -35,9 +36,9 @@ EffectSlotComponent::EffectSlotComponent(int index, const juce::String& name, bo
     addAndMakeVisible(bypassButton);
 
     removeButton.addListener(this);
-    removeButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xffaa3333));
-    removeButton.setColour(juce::TextButton::textColourOnId, juce::Colours::white);
-    removeButton.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+    removeButton.setColour(juce::TextButton::buttonColourId, Theme::red());
+    removeButton.setColour(juce::TextButton::textColourOnId, Theme::text());
+    removeButton.setColour(juce::TextButton::textColourOffId, Theme::text());
     addAndMakeVisible(removeButton);
 
     // Input gain slider
@@ -45,14 +46,14 @@ EffectSlotComponent::EffectSlotComponent(int index, const juce::String& name, bo
     inputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     inputGainSlider.setRange(-24.0, 24.0, 0.1);
     inputGainSlider.setValue(inputGainDb, juce::dontSendNotification);
-    inputGainSlider.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(0xff44aa44));
-    inputGainSlider.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(0xff333333));
-    inputGainSlider.setColour(juce::Slider::thumbColourId, juce::Colours::white);
+    inputGainSlider.setColour(juce::Slider::rotarySliderFillColourId, Theme::green());
+    inputGainSlider.setColour(juce::Slider::rotarySliderOutlineColourId, Theme::line());
+    inputGainSlider.setColour(juce::Slider::thumbColourId, Theme::text());
     inputGainSlider.addListener(this);
     addAndMakeVisible(inputGainSlider);
 
     inputGainLabel.setText("In", juce::dontSendNotification);
-    inputGainLabel.setColour(juce::Label::textColourId, juce::Colour(0xffaaaaaa));
+    inputGainLabel.setColour(juce::Label::textColourId, Theme::dim());
     inputGainLabel.setFont(juce::Font(10.0f));
     inputGainLabel.setJustificationType(juce::Justification::centred);
     addAndMakeVisible(inputGainLabel);
@@ -62,14 +63,14 @@ EffectSlotComponent::EffectSlotComponent(int index, const juce::String& name, bo
     outputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     outputGainSlider.setRange(-24.0, 24.0, 0.1);
     outputGainSlider.setValue(outputGainDb, juce::dontSendNotification);
-    outputGainSlider.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(0xffaa4444));
-    outputGainSlider.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(0xff333333));
-    outputGainSlider.setColour(juce::Slider::thumbColourId, juce::Colours::white);
+    outputGainSlider.setColour(juce::Slider::rotarySliderFillColourId, Theme::red());
+    outputGainSlider.setColour(juce::Slider::rotarySliderOutlineColourId, Theme::line());
+    outputGainSlider.setColour(juce::Slider::thumbColourId, Theme::text());
     outputGainSlider.addListener(this);
     addAndMakeVisible(outputGainSlider);
 
     outputGainLabel.setText("Out", juce::dontSendNotification);
-    outputGainLabel.setColour(juce::Label::textColourId, juce::Colour(0xffaaaaaa));
+    outputGainLabel.setColour(juce::Label::textColourId, Theme::dim());
     outputGainLabel.setFont(juce::Font(10.0f));
     outputGainLabel.setJustificationType(juce::Justification::centred);
     addAndMakeVisible(outputGainLabel);
@@ -79,14 +80,14 @@ EffectSlotComponent::EffectSlotComponent(int index, const juce::String& name, bo
     mixSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
     mixSlider.setRange(0.0, 100.0, 1.0);
     mixSlider.setValue(mixPercent, juce::dontSendNotification);
-    mixSlider.setColour(juce::Slider::rotarySliderFillColourId, juce::Colour(0xff4488cc));
-    mixSlider.setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colour(0xff333333));
-    mixSlider.setColour(juce::Slider::thumbColourId, juce::Colours::white);
+    mixSlider.setColour(juce::Slider::rotarySliderFillColourId, Theme::blue());
+    mixSlider.setColour(juce::Slider::rotarySliderOutlineColourId, Theme::line());
+    mixSlider.setColour(juce::Slider::thumbColourId, Theme::text());
     mixSlider.addListener(this);
     addAndMakeVisible(mixSlider);
 
     mixLabel.setText("Mix", juce::dontSendNotification);
-    mixLabel.setColour(juce::Label::textColourId, juce::Colour(0xffaaaaaa));
+    mixLabel.setColour(juce::Label::textColourId, Theme::dim());
     mixLabel.setFont(juce::Font(10.0f));
     mixLabel.setJustificationType(juce::Justification::centred);
     addAndMakeVisible(mixLabel);
@@ -107,40 +108,24 @@ EffectSlotComponent::~EffectSlotComponent()
 void EffectSlotComponent::updateBypassButtonColour()
 {
     bypassButton.setColour(juce::TextButton::buttonColourId,
-                           isBypassed ? juce::Colour(0xff666666) : juce::Colour(0xff44aa44));
-    bypassButton.setColour(juce::TextButton::textColourOnId, juce::Colours::white);
-    bypassButton.setColour(juce::TextButton::textColourOffId, juce::Colours::white);
+                           isBypassed ? Theme::faint() : Theme::green());
+    bypassButton.setColour(juce::TextButton::textColourOnId, Theme::text());
+    bypassButton.setColour(juce::TextButton::textColourOffId, Theme::text());
 }
 
 void EffectSlotComponent::paint(juce::Graphics& g)
 {
     auto bounds = getLocalBounds();
 
-    // Rack module background - metallic dark grey with gradient
-    juce::ColourGradient gradient(juce::Colour(0xff3a3a3a), 0, 0,
-                                   juce::Colour(0xff252525), 0, static_cast<float>(bounds.getHeight()), false);
-    g.setGradientFill(gradient);
-    g.fillRoundedRectangle(bounds.toFloat(), 4.0f);
+    // Flat panel with a hairline border, matching the mixer's card style.
+    g.setColour(Theme::panel());
+    g.fillRoundedRectangle(bounds.toFloat(), 5.0f);
+    g.setColour(Theme::line());
+    g.drawRoundedRectangle(bounds.toFloat().reduced(0.5f), 5.0f, 1.0f);
 
-    // Top highlight line
-    g.setColour(juce::Colour(0xff4a4a4a));
-    g.drawHorizontalLine(1, 2.0f, static_cast<float>(bounds.getWidth() - 2));
-
-    // Left status bar (orange when active, grey when bypassed)
-    g.setColour(isBypassed ? juce::Colour(0xff555555) : juce::Colour(0xffff7700));
-    g.fillRoundedRectangle(2.0f, 4.0f, 6.0f, static_cast<float>(bounds.getHeight() - 8), 2.0f);
-
-    // Border
-    g.setColour(juce::Colour(0xff1a1a1a));
-    g.drawRoundedRectangle(bounds.toFloat().reduced(0.5f), 4.0f, 1.0f);
-
-    // Rack screw holes (decorative)
-    g.setColour(juce::Colour(0xff222222));
-    g.fillEllipse(bounds.getWidth() - 18.0f, 6.0f, 10.0f, 10.0f);
-    g.fillEllipse(bounds.getWidth() - 18.0f, bounds.getHeight() - 16.0f, 10.0f, 10.0f);
-    g.setColour(juce::Colour(0xff3a3a3a));
-    g.drawEllipse(bounds.getWidth() - 18.0f, 6.0f, 10.0f, 10.0f, 1.0f);
-    g.drawEllipse(bounds.getWidth() - 18.0f, bounds.getHeight() - 16.0f, 10.0f, 10.0f, 1.0f);
+    // Left status strip: amber while the slot is active, faint when bypassed.
+    g.setColour(isBypassed ? Theme::faint() : Theme::amber());
+    g.fillRoundedRectangle(2.0f, 4.0f, 5.0f, static_cast<float>(bounds.getHeight() - 8), 2.0f);
 
     // Draw level meters (positioned after arrows, before name)
     int meterX = 45;  // After arrows and status bar
@@ -149,7 +134,7 @@ void EffectSlotComponent::paint(juce::Graphics& g)
     int meterY = 4;
 
     // Input meter with label
-    g.setColour(juce::Colour(0xff888888));
+    g.setColour(Theme::dim());
     g.setFont(8.0f);
     g.drawText("I", meterX, meterY + meterHeight + 2, meterWidth, 10, juce::Justification::centred);
     drawMeter(g, juce::Rectangle<int>(meterX, meterY, meterWidth, meterHeight), inputLevelL, inputLevelR);
@@ -283,7 +268,7 @@ void EffectSlotComponent::setLevels(float inL, float inR, float outL, float outR
 void EffectSlotComponent::drawMeter(juce::Graphics& g, juce::Rectangle<int> bounds, float levelL, float levelR)
 {
     // Background
-    g.setColour(juce::Colour(0xff1a1a1a));
+    g.setColour(Theme::track());
     g.fillRect(bounds);
 
     int meterHeight = bounds.getHeight();
@@ -297,11 +282,11 @@ void EffectSlotComponent::drawMeter(juce::Graphics& g, juce::Rectangle<int> boun
     {
         auto meterRect = leftBounds.withTop(leftBounds.getBottom() - levelHeight);
         if (levelL > 0.9f)
-            g.setColour(juce::Colour(0xffff3333));
+            g.setColour(Theme::red());
         else if (levelL > 0.7f)
-            g.setColour(juce::Colour(0xffffaa00));
+            g.setColour(Theme::amber());
         else
-            g.setColour(juce::Colour(0xff44cc44));
+            g.setColour(Theme::green());
         g.fillRect(meterRect);
     }
 
@@ -314,11 +299,11 @@ void EffectSlotComponent::drawMeter(juce::Graphics& g, juce::Rectangle<int> boun
     {
         auto meterRect = rightBounds.withTop(rightBounds.getBottom() - levelHeight);
         if (levelR > 0.9f)
-            g.setColour(juce::Colour(0xffff3333));
+            g.setColour(Theme::red());
         else if (levelR > 0.7f)
-            g.setColour(juce::Colour(0xffffaa00));
+            g.setColour(Theme::amber());
         else
-            g.setColour(juce::Colour(0xff44cc44));
+            g.setColour(Theme::green());
         g.fillRect(meterRect);
     }
 }

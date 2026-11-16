@@ -5,6 +5,8 @@
 UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapperAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p)
 {
+    setLookAndFeel(&theme);
+
     setSize (700, 500);
     setResizable(true, true);
     setResizeLimits(500, 300, 2000, 2000);
@@ -43,15 +45,15 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     addAndMakeVisible(typeFilter);
 
     addButton.addListener(this);
-    addButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff44aa44));
+    addButton.setColour(juce::TextButton::buttonColourId, Theme::green());
     addAndMakeVisible(addButton);
 
     viewMenuButton.addListener(this);
-    viewMenuButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
+    viewMenuButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(viewMenuButton);
 
     rescanButton.addListener(this);
-    rescanButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
+    rescanButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     rescanButton.setTooltip("Re-scan the VST3 folders so newly installed plug-ins appear without restarting the host");
     addAndMakeVisible(rescanButton);
 
@@ -61,11 +63,11 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
 
     // Ducker panel setup
     duckerToggleButton.addListener(this);
-    duckerToggleButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff555555));
+    duckerToggleButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(duckerToggleButton);
 
     duckerEnableButton.addListener(this);
-    duckerEnableButton.setColour(juce::ToggleButton::tickColourId, juce::Colour(0xff44aa44));
+    duckerEnableButton.setColour(juce::ToggleButton::tickColourId, Theme::green());
     addChildComponent(duckerEnableButton);  // Hidden until expanded
 
     // Threshold slider (-60 to 0 dB)
@@ -77,7 +79,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     duckerThresholdSlider.addListener(this);
     addChildComponent(duckerThresholdSlider);
     duckerThresholdLabel.setJustificationType(juce::Justification::centred);
-    duckerThresholdLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    duckerThresholdLabel.setColour(juce::Label::textColourId, Theme::text());
     duckerThresholdLabel.setFont(juce::Font(12.0f));
     addChildComponent(duckerThresholdLabel);
 
@@ -90,7 +92,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     duckerAmountSlider.addListener(this);
     addChildComponent(duckerAmountSlider);
     duckerAmountLabel.setJustificationType(juce::Justification::centred);
-    duckerAmountLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    duckerAmountLabel.setColour(juce::Label::textColourId, Theme::text());
     duckerAmountLabel.setFont(juce::Font(12.0f));
     addChildComponent(duckerAmountLabel);
 
@@ -104,7 +106,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     duckerAttackSlider.addListener(this);
     addChildComponent(duckerAttackSlider);
     duckerAttackLabel.setJustificationType(juce::Justification::centred);
-    duckerAttackLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    duckerAttackLabel.setColour(juce::Label::textColourId, Theme::text());
     duckerAttackLabel.setFont(juce::Font(12.0f));
     addChildComponent(duckerAttackLabel);
 
@@ -118,7 +120,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     duckerReleaseSlider.addListener(this);
     addChildComponent(duckerReleaseSlider);
     duckerReleaseLabel.setJustificationType(juce::Justification::centred);
-    duckerReleaseLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    duckerReleaseLabel.setColour(juce::Label::textColourId, Theme::text());
     duckerReleaseLabel.setFont(juce::Font(12.0f));
     addChildComponent(duckerReleaseLabel);
 
@@ -131,30 +133,30 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     duckerHoldSlider.addListener(this);
     addChildComponent(duckerHoldSlider);
     duckerHoldLabel.setJustificationType(juce::Justification::centred);
-    duckerHoldLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    duckerHoldLabel.setColour(juce::Label::textColourId, Theme::text());
     duckerHoldLabel.setFont(juce::Font(12.0f));
     addChildComponent(duckerHoldLabel);
 
     // === Modulation Panel Setup ===
     modPanelToggleButton.addListener(this);
-    modPanelToggleButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff4466aa));
+    modPanelToggleButton.setColour(juce::TextButton::buttonColourId, Theme::blue());
     addAndMakeVisible(modPanelToggleButton);
 
     // Tab buttons
     modTabLFOsButton.addListener(this);
-    modTabLFOsButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff5577bb));
+    modTabLFOsButton.setColour(juce::TextButton::buttonColourId, Theme::blue());
     addChildComponent(modTabLFOsButton);
 
     modTabEnvsButton.addListener(this);
-    modTabEnvsButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff446699));
+    modTabEnvsButton.setColour(juce::TextButton::buttonColourId, Theme::blue().darker(0.15f));
     addChildComponent(modTabEnvsButton);
 
     modTabSeqsButton.addListener(this);
-    modTabSeqsButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff446699));
+    modTabSeqsButton.setColour(juce::TextButton::buttonColourId, Theme::blue().darker(0.15f));
     addChildComponent(modTabSeqsButton);
 
     modTabMatrixButton.addListener(this);
-    modTabMatrixButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff446699));
+    modTabMatrixButton.setColour(juce::TextButton::buttonColourId, Theme::blue().darker(0.15f));
     addChildComponent(modTabMatrixButton);
 
     // LFO controls setup
@@ -166,7 +168,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
         // Name label
         lfo.nameLabel.setText(lfoNames[i], juce::dontSendNotification);
         lfo.nameLabel.setJustificationType(juce::Justification::centred);
-        lfo.nameLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+        lfo.nameLabel.setColour(juce::Label::textColourId, Theme::text());
         addChildComponent(lfo.nameLabel);
 
         // Rate slider (0.01 to 20 Hz)
@@ -179,7 +181,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
         lfo.rateSlider.addListener(this);
         addChildComponent(lfo.rateSlider);
         lfo.rateLabel.setJustificationType(juce::Justification::centred);
-        lfo.rateLabel.setColour(juce::Label::textColourId, juce::Colours::lightgrey);
+        lfo.rateLabel.setColour(juce::Label::textColourId, Theme::dim());
         addChildComponent(lfo.rateLabel);
 
         // Depth slider (0 to 100%)
@@ -191,7 +193,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
         lfo.depthSlider.addListener(this);
         addChildComponent(lfo.depthSlider);
         lfo.depthLabel.setJustificationType(juce::Justification::centred);
-        lfo.depthLabel.setColour(juce::Label::textColourId, juce::Colours::lightgrey);
+        lfo.depthLabel.setColour(juce::Label::textColourId, Theme::dim());
         addChildComponent(lfo.depthLabel);
 
         // Waveform selector
@@ -213,7 +215,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
 
         env.nameLabel.setText(envNames[i], juce::dontSendNotification);
         env.nameLabel.setJustificationType(juce::Justification::centred);
-        env.nameLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+        env.nameLabel.setColour(juce::Label::textColourId, Theme::text());
         addChildComponent(env.nameLabel);
 
         // Attack slider (0.1 to 2000 ms)
@@ -266,7 +268,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
 
         // Trigger button
         env.triggerButton.addListener(this);
-        env.triggerButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff44aa44));
+        env.triggerButton.setColour(juce::TextButton::buttonColourId, Theme::green());
         addChildComponent(env.triggerButton);
     }
 
@@ -278,7 +280,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
 
         seq.nameLabel.setText(seqNames[i], juce::dontSendNotification);
         seq.nameLabel.setJustificationType(juce::Justification::centred);
-        seq.nameLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+        seq.nameLabel.setColour(juce::Label::textColourId, Theme::text());
         addChildComponent(seq.nameLabel);
 
         // Step sliders (16 steps)
@@ -369,32 +371,32 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     addChildComponent(matrixAmountSlider);
 
     matrixAddButton.addListener(this);
-    matrixAddButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff44aa44));
+    matrixAddButton.setColour(juce::TextButton::buttonColourId, Theme::green());
     addChildComponent(matrixAddButton);
 
     matrixClearButton.addListener(this);
-    matrixClearButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xffaa4444));
+    matrixClearButton.setColour(juce::TextButton::buttonColourId, Theme::red());
     addChildComponent(matrixClearButton);
 
-    matrixRoutesLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    matrixRoutesLabel.setColour(juce::Label::textColourId, Theme::text());
     addChildComponent(matrixRoutesLabel);
 
     modRouteListModel = std::make_unique<ModRouteListModel>(*this);
     matrixRoutesList.setModel(modRouteListModel.get());
-    matrixRoutesList.setColour(juce::ListBox::backgroundColourId, juce::Colour(0xff1a1a1a));
+    matrixRoutesList.setColour(juce::ListBox::backgroundColourId, Theme::bg());
     matrixRoutesList.setRowHeight(20);
     addChildComponent(matrixRoutesList);
 
     // === Multiband UI Setup ===
     // Band tab buttons (always visible) — MAIN/LOW/MID/HIGH
     bandMainButton.addListener(this);
-    bandMainButton.setColour(juce::TextButton::buttonColourId, juce::Colour(0xff888888));
+    bandMainButton.setColour(juce::TextButton::buttonColourId, Theme::panelHi());
     addAndMakeVisible(bandMainButton);
 
     juce::Colour bandColours[] = {
-        juce::Colour(0xff4488cc),  // Blue for low
-        juce::Colour(0xff44aa44),  // Green for mid
-        juce::Colour(0xffcc6644)   // Orange for high
+        Theme::blue(),  // Blue for low
+        Theme::green(),  // Green for mid
+        Theme::amber()   // Orange for high
     };
     juce::TextButton* bandBtns[] = { &bandLowButton, &bandMidButton, &bandHighButton };
 
@@ -406,14 +408,14 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
 
         // Solo buttons — yellow when active
         bandSoloButtons[b].setButtonText("S");
-        bandSoloButtons[b].setColour(juce::TextButton::buttonColourId, juce::Colour(0xff333333));
+        bandSoloButtons[b].setColour(juce::TextButton::buttonColourId, Theme::panelHi());
         bandSoloButtons[b].setColour(juce::TextButton::textColourOffId, juce::Colour(0xffaaaaaa));
         bandSoloButtons[b].addListener(this);
         addChildComponent(bandSoloButtons[b]);
 
         // Mute buttons — red when active
         bandMuteButtons[b].setButtonText("M");
-        bandMuteButtons[b].setColour(juce::TextButton::buttonColourId, juce::Colour(0xff333333));
+        bandMuteButtons[b].setColour(juce::TextButton::buttonColourId, Theme::panelHi());
         bandMuteButtons[b].setColour(juce::TextButton::textColourOffId, juce::Colour(0xffaaaaaa));
         bandMuteButtons[b].addListener(this);
         addChildComponent(bandMuteButtons[b]);
@@ -443,7 +445,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     lowMidCrossoverSlider.addListener(this);
     addChildComponent(lowMidCrossoverSlider);
     lowMidCrossoverLabel.setJustificationType(juce::Justification::centredRight);
-    lowMidCrossoverLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    lowMidCrossoverLabel.setColour(juce::Label::textColourId, Theme::text());
     lowMidCrossoverLabel.setFont(juce::Font(11.0f));
     addChildComponent(lowMidCrossoverLabel);
 
@@ -456,7 +458,7 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     midHighCrossoverSlider.addListener(this);
     addChildComponent(midHighCrossoverSlider);
     midHighCrossoverLabel.setJustificationType(juce::Justification::centredRight);
-    midHighCrossoverLabel.setColour(juce::Label::textColourId, juce::Colours::white);
+    midHighCrossoverLabel.setColour(juce::Label::textColourId, Theme::text());
     midHighCrossoverLabel.setFont(juce::Font(11.0f));
     addChildComponent(midHighCrossoverLabel);
 
@@ -484,6 +486,8 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
 
 UhbikWrapperAudioProcessorEditor::~UhbikWrapperAudioProcessorEditor()
 {
+    setLookAndFeel(nullptr);
+
     audioProcessor.removeChangeListener(this);
     pluginSelector.removeListener(this);
     typeFilter.removeListener(this);
@@ -737,7 +741,7 @@ void UhbikWrapperAudioProcessorEditor::buttonClicked(juce::Button* button)
                 bool newState = !audioProcessor.multibandProcessor.bandStates[b].solo.load();
                 audioProcessor.multibandProcessor.bandStates[b].solo.store(newState);
                 bandSoloButtons[b].setColour(juce::TextButton::buttonColourId,
-                    newState ? juce::Colour(0xffcccc44) : juce::Colour(0xff333333));
+                    newState ? Theme::yellow() : Theme::panelHi());
                 break;
             }
         }
@@ -751,7 +755,7 @@ void UhbikWrapperAudioProcessorEditor::buttonClicked(juce::Button* button)
                 bool newState = !audioProcessor.multibandProcessor.bandStates[b].mute.load();
                 audioProcessor.multibandProcessor.bandStates[b].mute.store(newState);
                 bandMuteButtons[b].setColour(juce::TextButton::buttonColourId,
-                    newState ? juce::Colour(0xffcc4444) : juce::Colour(0xff333333));
+                    newState ? Theme::red() : Theme::panelHi());
                 break;
             }
         }
@@ -1134,9 +1138,9 @@ void UhbikWrapperAudioProcessorEditor::ModRouteListModel::paintListBoxItem(
     const auto& route = routes[static_cast<size_t>(row)];
 
     if (selected)
-        g.fillAll(juce::Colour(0xff3355aa));
+        g.fillAll(Theme::panelHi());
 
-    g.setColour(juce::Colours::white);
+    g.setColour(Theme::text());
     g.setFont(12.0f);
 
     juce::String text = route.getSourceName() + " -> " +
@@ -1466,33 +1470,22 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
     // Preset browser width offset
     int browserWidth = 200;
 
-    // Dark rack background (only rack area, not preset browser)
-    g.setColour(juce::Colour(0xff1a1a1a));
+    // Flat background for the rack area (the preset browser paints itself).
+    g.setColour(Theme::bg());
     g.fillRect(browserWidth, 0, getWidth() - browserWidth, getHeight());
 
-    // Header bar with gradient (after preset browser)
-    juce::ColourGradient headerGradient(juce::Colour(0xffff8800), static_cast<float>(browserWidth), 0,
-                                         juce::Colour(0xffcc5500), static_cast<float>(browserWidth), 50, false);
-    g.setGradientFill(headerGradient);
-    g.fillRect(browserWidth, 0, getWidth() - browserWidth, 50);
+    // Header: flat panel with an amber accent line along the bottom edge.
+    constexpr int headerHeight = 38;
+    g.setColour(Theme::panelHi());
+    g.fillRect(browserWidth, 0, getWidth() - browserWidth, headerHeight);
+    g.setColour(Theme::amber());
+    g.fillRect(browserWidth, headerHeight - 2, getWidth() - browserWidth, 2);
 
     // Header text (after preset browser)
-    g.setColour(juce::Colours::black);
-    g.setFont(juce::Font(22.0f, juce::Font::bold));
-    g.drawFittedText("EFFECT RACK", browserWidth + 15, 0, 250, 50, juce::Justification::centredLeft, 1);
-
-    // Rack rails on left and right (after preset browser)
-    g.setColour(juce::Colour(0xff2a2a2a));
-    g.fillRect(browserWidth, 50, 15, getHeight() - 80);
-    g.fillRect(getWidth() - 15, 50, 15, getHeight() - 80);
-
-    // Rail holes
-    g.setColour(juce::Colour(0xff1a1a1a));
-    for (int y = 70; y < getHeight() - 50; y += 30)
-    {
-        g.fillEllipse(static_cast<float>(browserWidth + 4), static_cast<float>(y), 7.0f, 7.0f);
-        g.fillEllipse(static_cast<float>(getWidth() - 11), static_cast<float>(y), 7.0f, 7.0f);
-    }
+    g.setColour(Theme::text());
+    g.setFont(juce::Font(18.0f, juce::Font::bold));
+    g.drawFittedText("EFFECT RACK", browserWidth + 15, 0, 250, headerHeight,
+                     juce::Justification::centredLeft, 1);
 
     // Calculate panel heights
     int duckerHeaderHeight = 25;
@@ -1508,24 +1501,24 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
 
     // Modulation panel background
     // Header bar
-    g.setColour(juce::Colour(0xff2a4466));
+    g.setColour(Theme::panelHi());
     g.fillRect(browserWidth, modY, getWidth() - browserWidth, modHeaderHeight);
 
     if (modPanelExpanded)
     {
         // Panel background
-        g.setColour(juce::Colour(0xff1e2833));
+        g.setColour(Theme::panel());
         g.fillRect(browserWidth, modY + modHeaderHeight, getWidth() - browserWidth, modExpandedHeight);
     }
 
     // Ducker header bar
-    g.setColour(juce::Colour(0xff333333));
+    g.setColour(Theme::panelHi());
     g.fillRect(browserWidth, duckerY, getWidth() - browserWidth, duckerHeaderHeight);
 
     if (duckerExpanded)
     {
         // Ducker panel background
-        g.setColour(juce::Colour(0xff252525));
+        g.setColour(Theme::panel());
         g.fillRect(browserWidth, duckerY + duckerHeaderHeight, getWidth() - browserWidth, duckerExpandedHeight);
     }
 
@@ -1538,14 +1531,14 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
         int grMeterHeight = 14;
 
         // GR label
-        g.setColour(juce::Colours::white);
+        g.setColour(Theme::text());
         g.setFont(10.0f);
         g.drawText("GR", grMeterX - 22, grMeterY, 20, grMeterHeight, juce::Justification::centredRight);
 
         // GR meter background with border
-        g.setColour(juce::Colour(0xff0a0a0a));
+        g.setColour(Theme::track());
         g.fillRect(grMeterX, grMeterY, grMeterWidth, grMeterHeight);
-        g.setColour(juce::Colour(0xff444444));
+        g.setColour(Theme::line());
         g.drawRect(grMeterX, grMeterY, grMeterWidth, grMeterHeight);
 
         // GR meter bar (orange, fills from left to right based on reduction)
@@ -1555,23 +1548,23 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
         {
             // Color based on amount of reduction
             if (gr > 0.7f)
-                g.setColour(juce::Colour(0xffff3333));
+                g.setColour(Theme::red());
             else if (gr > 0.4f)
-                g.setColour(juce::Colour(0xffff6600));
+                g.setColour(Theme::yellow());
             else
-                g.setColour(juce::Colour(0xffffaa00));
+                g.setColour(Theme::amber());
             g.fillRect(grMeterX + 1, grMeterY + 1, grWidth, grMeterHeight - 2);
         }
 
         // GR value text to the right of meter
         float grDb = (gr > 0.001f) ? juce::Decibels::gainToDecibels(1.0f - gr) : 0.0f;
-        g.setColour(juce::Colours::lightgrey);
+        g.setColour(Theme::dim());
         g.setFont(10.0f);
         g.drawText(juce::String(grDb, 1) + " dB", grMeterX + grMeterWidth + 5, grMeterY, 50, grMeterHeight, juce::Justification::centredLeft);
     }
 
     // Footer bar (after preset browser)
-    g.setColour(juce::Colour(0xff2a2a2a));
+    g.setColour(Theme::panel());
     g.fillRect(browserWidth, getHeight() - 30, getWidth() - browserWidth, 30);
 
     // Master meters in footer
@@ -1580,12 +1573,12 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
     int meterY = getHeight() - 20;
 
     // Input meter label and bar
-    g.setColour(juce::Colours::grey);
+    g.setColour(Theme::dim());
     g.setFont(10.0f);
     g.drawText("IN", browserWidth + 20, meterY - 2, 20, 12, juce::Justification::centredRight);
 
     // Input meter background
-    g.setColour(juce::Colour(0xff1a1a1a));
+    g.setColour(Theme::bg());
     g.fillRect(browserWidth + 45, meterY, meterWidth, meterHeight);
 
     // Input meter levels
@@ -1596,20 +1589,20 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
     {
         float avgIn = (inL + inR) * 0.5f;
         if (avgIn > 0.9f)
-            g.setColour(juce::Colour(0xffff3333));
+            g.setColour(Theme::red());
         else if (avgIn > 0.7f)
-            g.setColour(juce::Colour(0xffffaa00));
+            g.setColour(Theme::amber());
         else
-            g.setColour(juce::Colour(0xff44cc44));
+            g.setColour(Theme::green());
         g.fillRect(browserWidth + 45, meterY, inLevelWidth, meterHeight);
     }
 
     // Output meter label and bar
-    g.setColour(juce::Colours::grey);
+    g.setColour(Theme::dim());
     g.drawText("OUT", browserWidth + 115, meterY - 2, 25, 12, juce::Justification::centredRight);
 
     // Output meter background
-    g.setColour(juce::Colour(0xff1a1a1a));
+    g.setColour(Theme::bg());
     g.fillRect(browserWidth + 145, meterY, meterWidth, meterHeight);
 
     // Output meter levels
@@ -1620,16 +1613,16 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
     {
         float avgOut = (outL + outR) * 0.5f;
         if (avgOut > 0.9f)
-            g.setColour(juce::Colour(0xffff3333));
+            g.setColour(Theme::red());
         else if (avgOut > 0.7f)
-            g.setColour(juce::Colour(0xffffaa00));
+            g.setColour(Theme::amber());
         else
-            g.setColour(juce::Colour(0xff44cc44));
+            g.setColour(Theme::green());
         g.fillRect(browserWidth + 145, meterY, outLevelWidth, meterHeight);
     }
 
     // Status message (shifted right to make room for meters)
-    g.setColour(juce::Colours::lightgrey);
+    g.setColour(Theme::dim());
     g.setFont(12.0f);
     g.drawFittedText(statusMessage, browserWidth + 220, getHeight() - 30, getWidth() - browserWidth - 240, 30, juce::Justification::centred, 1);
 
@@ -1637,7 +1630,7 @@ void UhbikWrapperAudioProcessorEditor::paint (juce::Graphics& g)
     if (getActiveChainSize() == 0)
     {
         auto emptyBounds = chainViewport.getBounds();
-        g.setColour(juce::Colour(0xff666666));
+        g.setColour(Theme::faint());
         g.setFont(16.0f);
         if (activeBandIndex >= 0)
         {
@@ -1665,13 +1658,13 @@ void UhbikWrapperAudioProcessorEditor::resized()
         presetBrowser->setBounds(browserBounds);
     }
 
-    // Header area
-    auto headerBounds = bounds.removeFromTop(50);
-    int buttonY = 11;  // Center buttons vertically in 50px header
+    // Header area (38 px tall, matching paint())
+    auto headerBounds = bounds.removeFromTop(38);
+    int buttonY = 6;
 
     // View menu button after title
-    viewMenuButton.setBounds(browserWidth + 170, buttonY, 50, 28);
-    rescanButton.setBounds(browserWidth + 226, buttonY, 70, 28);
+    viewMenuButton.setBounds(browserWidth + 170, buttonY, 50, 26);
+    rescanButton.setBounds(browserWidth + 226, buttonY, 70, 26);
 
     // Footer area
     bounds.removeFromBottom(30);
@@ -1859,7 +1852,7 @@ void UhbikWrapperAudioProcessorEditor::resized()
 
     // Band tab bar (always visible between header and chain viewport)
     {
-        int mbX = bounds.getX() + 15;
+        int mbX = bounds.getX() + 10;
 
         // --- Row 1: Tab buttons [MAIN] [LOW] [MID] [HIGH] + plugin selector ---
         int row1Height = 32;
@@ -1920,9 +1913,9 @@ void UhbikWrapperAudioProcessorEditor::resized()
         bandChainLabel.setBounds(row3.getX() + 15, row3.getY(), row3.getWidth() - 30, row3Height);
     }
 
-    // Rack rails
-    bounds.removeFromLeft(15);
-    bounds.removeFromRight(15);
+    // Content padding (the painted rails are gone)
+    bounds.removeFromLeft(10);
+    bounds.removeFromRight(10);
 
     chainViewport.setBounds(bounds);
     refreshChainDisplay();
@@ -2201,9 +2194,9 @@ void UhbikWrapperAudioProcessorEditor::updateMultibandUI()
 void UhbikWrapperAudioProcessorEditor::updateBandTabButtons()
 {
     juce::Colour bandActiveColours[] = {
-        juce::Colour(0xff4488cc),  // Low - blue
-        juce::Colour(0xff44aa44),  // Mid - green
-        juce::Colour(0xffcc6644)   // High - orange
+        Theme::blue(),  // Low - blue
+        Theme::green(),  // Mid - green
+        Theme::amber()   // High - orange
     };
     juce::Colour mainActiveColour(0xff888888);
     juce::Colour inactiveColour(0xff444444);
@@ -2240,9 +2233,9 @@ void UhbikWrapperAudioProcessorEditor::updateBandTabButtons()
         bool soloed = audioProcessor.multibandProcessor.bandStates[activeBandIndex].solo.load();
         bool muted = audioProcessor.multibandProcessor.bandStates[activeBandIndex].mute.load();
         bandSoloButtons[activeBandIndex].setColour(juce::TextButton::buttonColourId,
-            soloed ? juce::Colour(0xffcccc44) : juce::Colour(0xff333333));
+            soloed ? Theme::yellow() : Theme::panelHi());
         bandMuteButtons[activeBandIndex].setColour(juce::TextButton::buttonColourId,
-            muted ? juce::Colour(0xffcc4444) : juce::Colour(0xff333333));
+            muted ? Theme::red() : Theme::panelHi());
 
         // Sync gain slider value from processor state
         bandGainSliders[activeBandIndex].setValue(

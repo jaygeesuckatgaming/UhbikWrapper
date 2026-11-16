@@ -6,6 +6,7 @@
 #include "PluginProcessor.h"
 #include "EffectSlot.h"
 #include "PresetBrowser.h"
+#include "Theme.h"
 
 class UhbikWrapperAudioProcessorEditor  : public juce::AudioProcessorEditor,
                                           private juce::Timer,
@@ -48,6 +49,9 @@ private:
     void refreshChainDisplay();
     void openPluginEditor(int slotIndex);
 
+    // Declared before every child component so the look-and-feel outlives them.
+    ThemeLookAndFeel theme;
+
     UhbikWrapperAudioProcessor& audioProcessor;
     juce::String statusMessage;
 
@@ -72,7 +76,7 @@ private:
     struct EditorWindow : public juce::DocumentWindow
     {
         EditorWindow(const juce::String& name)
-            : DocumentWindow(name, juce::Colour(0xff1e1e1e), DocumentWindow::closeButton)
+            : DocumentWindow(name, Theme::bg(), DocumentWindow::closeButton)
         {
             setUsingNativeTitleBar(true);
             setResizable(false, false);
