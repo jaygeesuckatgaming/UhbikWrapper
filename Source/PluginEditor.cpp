@@ -8,7 +8,10 @@ UhbikWrapperAudioProcessorEditor::UhbikWrapperAudioProcessorEditor (UhbikWrapper
     setLookAndFeel(&theme);
 
     setSize (700, 500);
-    setResizable(true, true);
+    // Let the host/window own the resize handle. The inner bottom-right
+    // corner resizer made the editor a second resizable object, so dragging
+    // the window edge grew the frame while the editor kept its old size.
+    setResizable(true, false);
     setResizeLimits(500, 300, 2000, 2000);
     setWantsKeyboardFocus(true);
 
