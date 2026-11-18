@@ -25,6 +25,15 @@ juce::AudioProcessorValueTreeState::ParameterLayout UhbikWrapperAudioProcessor::
         juce::NormalisableRange<float>(0.0f, 100.0f, 1.0f), 100.0f,
         juce::AudioParameterFloatAttributes().withLabel("%")));
 
+    // Read-only text parameter: the host reads its formatted value to show the
+    // chain. Not automatable, so it does not clutter automation lists.
+    params.push_back(std::make_unique<juce::AudioParameterFloat>(
+        juce::ParameterID{"chainSummary", 1}, "Chain Summary",
+        juce::NormalisableRange<float>(0.0f, 1.0f, 0.001f), 0.0f,
+        juce::AudioParameterFloatAttributes()
+            .withAutomatable(false)
+            .withStringFromValueFunction([this](float, int) { return buildChainSummary(); })));
+
     // 8 Macro knobs
     for (int i = 0; i < NUM_MACROS; ++i)
     {
@@ -36,6 +45,33 @@ juce::AudioProcessorValueTreeState::ParameterLayout UhbikWrapperAudioProcessor::
     }
 
     return { params.begin(), params.end() };
+}
+
+juce::String UhbikWrapperAudioProcessor::buildChainSummary() const
+{
+    // Hosts ask for parameter text from their own thread while the chain can be
+    // edited here, so never block: fall back to the last text if the lock is
+    // busy.
+    if (!chainLock.tryEnter())
+        return cachedChainSummary;
+
+    juce::StringArray parts;
+    for (const auto& slot : effectChain)
+    {
+        auto name = slot.description.name.trim();
+        if (name.isEmpty())
+            continue;
+        if (slot.bypassed)
+            name = "~" + name;
+        parts.add(name);
+    }
+
+    auto text = parts.joinIntoString("|");
+    if (text.length() > 120)
+        text = text.substring(0, 118) + "..";
+    cachedChainSummary = text;
+    chainLock.exit();
+    return text;
 }
 
 UhbikWrapperAudioProcessor::UhbikWrapperAudioProcessor()

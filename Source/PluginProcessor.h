@@ -111,7 +111,13 @@ public:
 
     // Parameter system
     juce::AudioProcessorValueTreeState apvts;
-    static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
+    juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
+
+    /// Text form of the chain, exposed to the host through the read-only
+    /// "Chain Summary" parameter so a host (Audio Mixer PRO) can list the loaded
+    /// plug-ins under the wrapper's name. Slots joined by '|', a leading '~'
+    /// marks a bypassed slot.
+    juce::String buildChainSummary() const;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
@@ -152,7 +158,9 @@ public:
 
     // Effect chain - use SpinLock for audio-safe synchronization
     std::vector<EffectSlot> effectChain;
-    juce::SpinLock chainLock;
+    mutable juce::SpinLock chainLock;
+    /// Last summary handed to the host, used when the chain lock is busy.
+    mutable juce::String cachedChainSummary;
 
     // Chain management methods
     void scanForPlugins();
